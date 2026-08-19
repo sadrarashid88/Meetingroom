@@ -1,0 +1,131 @@
+.toast-stack {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(420px, calc(100% - 24px));
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    box-shadow: 0 14px 35px rgba(23, 32, 42, 0.18);
+    font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Verdana, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    background: var(--alert-success-bg, #e8f6ee);
+    border: 1px solid var(--alert-success-border, #b9e0c9);
+    color: var(--alert-success-text, #1f6b3d);
+    animation: toast-in .22s ease-out;
+}
+
+.toast.error {
+    background: var(--alert-error-bg, #fdebec);
+    border-color: var(--alert-error-border, #f0b7bf);
+    color: var(--alert-error-text, #9b2130);
+}
+
+.toast-close {
+    margin-right: auto;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    color: inherit;
+    opacity: .65;
+    padding: 0;
+}
+
+.toast-close:hover {
+    opacity: 1;
+}
+
+.toast.leaving {
+    animation: toast-out .18s ease-in forwards;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes toast-out {
+    to {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+
+/* Generic confirm popup (replaces window.confirm) */
+.confirm-backdrop {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    background: var(--overlay, rgba(23, 32, 42, 0.48));
+    z-index: 110;
+}
+
+.confirm-backdrop[hidden] {
+    display: none;
+}
+
+.confirm-box {
+    width: min(360px, 100%);
+    background: var(--panel, #fff);
+    border-radius: 8px;
+    box-shadow: 0 14px 35px rgba(23, 32, 42, 0.18);
+    padding: 20px;
+    font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Verdana, sans-serif;
+    text-align: center;
+}
+
+.confirm-box p {
+    margin: 0 0 16px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text, #17202a);
+}
+
+.confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.confirm-actions button {
+    border: none;
+    border-radius: 6px;
+    padding: 9px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.confirm-actions .confirm-yes {
+    background: #bd2d3a;
+    color: #fff;
+}
+
+.confirm-actions .confirm-no {
+    background: var(--surface-muted, #eef3f6);
+    color: var(--text, #17202a);
+}
